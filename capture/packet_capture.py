@@ -3,6 +3,8 @@ from database.db_handler import insert_packet
 from datetime import datetime
 import threading
 
+from detection.rules import analyze_packet
+
 stop_event = threading.Event()
 
 def packet_handler(packet):
@@ -24,10 +26,11 @@ def packet_handler(packet):
             src_port = None
             dst_port = None
 
-        print(f"[{datetime.now().strftime('%H:%M:%S')}] [{protocol}]" 
+        print(f"[{datetime.now().strftime('%H:%M:%S')}] [{protocol}] " 
               f"{src_ip}:{src_port} --> {dst_ip}:{dst_port} | {packet_size} bytes")
 
         insert_packet(src_ip, dst_ip, src_port, dst_port, protocol, packet_size)
+        analyze_packet(src_ip, dst_ip)
 
 def start_capture(interface="Wi-Fi", packet_count=0):
     global stop_event
