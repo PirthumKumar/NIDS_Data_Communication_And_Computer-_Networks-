@@ -33,7 +33,7 @@ def detect_port_scan(src_ip, dst_port):
 
     tracker = port_scan_tracker[src_ip]
 
-    # Reset window if 60 seconds have passed
+    # Reset window if PORT_SCAN_WINDOW seconds have passed
     if now - tracker["first_seen"] > timedelta(seconds=PORT_SCAN_WINDOW):
         port_scan_tracker[src_ip] = {"ports": set(), "first_seen": now}
 
