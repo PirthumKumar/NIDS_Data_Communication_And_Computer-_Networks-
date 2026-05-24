@@ -1,6 +1,6 @@
 from database.db_handler import insert_alert
 from datetime import datetime, timedelta
-from config import WHITELIST, PORT_SCAN_THRESHOLD, BRUTE_FORCE_THRESHOLD, BRUTE_FORCE_PORTS, COOLDOWN_SECONDS
+from config import WHITELIST, PORT_SCAN_THRESHOLD, BRUTE_FORCE_THRESHOLD, BRUTE_FORCE_PORTS, COOLDOWN_SECONDS, PORT_SCAN_WINDOW
 
 port_scan_tracker = {} # {src_ip: {"ports": set(), "first_seen": datetime}}
 brute_force_tracker = {} # {src_ip: [timestamps]}
@@ -34,11 +34,12 @@ def detect_port_scan(src_ip, dst_port):
     tracker = port_scan_tracker[src_ip]
 
     # Reset window if 60 seconds have passed
-    if now - tracker["first_seen"] > timedelta(seconds=60):
+    if now - tracker["first_seen"] > timedelta(seconds=PORT_SCAN_WINDOW):
         port_scan_tracker[src_ip] = {"ports": set(), "first_seen": now}
-        return
 
     tracker["ports"].add(dst_port)
+
+    # print(f"[DEBUG PORT SCAN] {src_ip} → unique ports so far: {len(tracker['ports'])}")
 
     # Fire alert if unique port count exceeds threshold
     if len(tracker["ports"]) >= PORT_SCAN_THRESHOLD:
@@ -49,6 +50,7 @@ def detect_port_scan(src_ip, dst_port):
         port_scan_tracker[src_ip] = {"ports": set(), "first_seen": now}
 
 def detect_brute_force(src_ip, dst_port):
+    # print(f"[DEBUG BRUTE FORCE ENTRY] {src_ip} port {dst_port}")
     if dst_port not in BRUTE_FORCE_PORTS:
         return
 
@@ -64,6 +66,8 @@ def detect_brute_force(src_ip, dst_port):
         t for t in brute_force_tracker[src_ip]
         if now - t <= timedelta(minutes=2)
     ]
+
+    # print(f"[DEBUG BRUTE FORCE] {src_ip} → attempts on port {dst_port}: {len(brute_force_tracker[src_ip])}")
 
     # Fire alert if attempts exceed threshold within the time window
     if len(brute_force_tracker[src_ip]) >= BRUTE_FORCE_THRESHOLD:

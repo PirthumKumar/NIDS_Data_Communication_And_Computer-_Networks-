@@ -30,7 +30,7 @@ def packet_handler(packet):
               f"{src_ip}:{src_port} --> {dst_ip}:{dst_port} | {packet_size} bytes")
 
         insert_packet(src_ip, dst_ip, src_port, dst_port, protocol, packet_size)
-        analyze_packet(src_ip, dst_ip)
+        analyze_packet(src_ip, dst_port)
 
 def start_capture(interface="Wi-Fi", packet_count=0):
     global stop_event
