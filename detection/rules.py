@@ -1,6 +1,7 @@
 from database.db_handler import insert_alert
 from datetime import datetime, timedelta
 from config import WHITELIST, PORT_SCAN_THRESHOLD, BRUTE_FORCE_THRESHOLD, BRUTE_FORCE_PORTS, COOLDOWN_SECONDS, PORT_SCAN_WINDOW
+from alerts.alert_manager import trigger_alert
 
 port_scan_tracker = {} # {src_ip: {"ports": set(), "first_seen": datetime}}
 brute_force_tracker = {} # {src_ip: [timestamps]}
@@ -47,6 +48,7 @@ def detect_port_scan(src_ip, dst_port):
             details = f"Scanned {len(tracker['ports'])} unique ports in 60s: {tracker['ports']}"
             print(f"[ALERT] Port Scan detected from {src_ip}")
             insert_alert(src_ip, "Port Scan", "HIGH", details)
+            trigger_alert(src_ip, "Port Scan", "HIGH", details)
         port_scan_tracker[src_ip] = {"ports": set(), "first_seen": now}
 
 def detect_brute_force(src_ip, dst_port):
@@ -75,6 +77,7 @@ def detect_brute_force(src_ip, dst_port):
             details = f"{len(brute_force_tracker[src_ip])} attempts on port {dst_port} in 2 minutes"
             print(f"[ALERT] Brute Force detected from {src_ip} on port {dst_port}")
             insert_alert(src_ip, "Brute Force", "CRITICAL", details)
+            trigger_alert(src_ip, "Brute Force", "CRITICAL", details)
         brute_force_tracker[src_ip] = []
 
 def detect_unknown_ip(src_ip):
@@ -83,3 +86,4 @@ def detect_unknown_ip(src_ip):
             details = f"Traffic from unknown IP: {src_ip}"
             print(f"[ALERT] Unknown IP detected: {src_ip}")
             insert_alert(src_ip, "Unknown IP", "LOW", details)
+            trigger_alert(src_ip, "Unknown IP", "LOW", details)
