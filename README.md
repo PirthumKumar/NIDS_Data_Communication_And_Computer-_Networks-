@@ -2,7 +2,7 @@
 
 A real-time Network Intrusion Detection System built with Python, MySQL, and Grafana.
 Monitors live network traffic and detects suspicious activities such as port scans,
-brute force attempts, and unknown IP access.
+brute force attempts, and unknown IP addresses.
 
 ---
 
