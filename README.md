@@ -13,9 +13,9 @@ brute force attempts, and unknown IP addresses.
 - MySQL database logging for all packets and alerts
 - Grafana dashboard for visualization
 
----
-
 ## Project Structure
+
+```text
 NIDS-Project/
 ├── alerts/
 │   └── alert_manager.py        # Email and file logging
@@ -30,13 +30,12 @@ NIDS-Project/
 ├── visualization/
 │   └── dashboard.json          # Grafana dashboard import
 ├── logs/                       # Alert logs (auto-generated and gitignored)
-├── config.py                   # local config (gitignored)
+├── config.py                   # Local config (gitignored)
 ├── config.example.py           # Config template
 ├── schema.sql                  # Database schema
 ├── main.py                     # Entry point
 └── requirements.txt            # Python dependencies
-
----
+```
 
 ## Requirements
 - Python 3.10+
