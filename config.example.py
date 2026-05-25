@@ -12,6 +12,14 @@ WHITELIST = [
     "127.0.0.1" # localhost
 ]
 
+EMAIL_CONFIG = {
+    "sender": "your_email@gmail.com",
+    "receiver": "receiver_email@gmail.com",
+    "password": "",                        # Gmail app password
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587
+}
+
 PORT_SCAN_WINDOW = 120  # seconds
 PORT_SCAN_THRESHOLD = 10 # unique ports within 60 seconds
 BRUTE_FORCE_THRESHOLD = 5 # failed attempts within 2 minutes
