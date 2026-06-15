@@ -127,10 +127,3 @@ nmap -Pn -sS -T4 --top-ports 5000 <target-ip>
 Data Communication and Computer Networks (DCCN)<br>
 DHA Suffa University — Spring 2026
 
----
-
-## Group Members
-- Hasnain Memon — CS231007
-- Pirthum Kumar — CS231127
-- Sahil Kumar — CS231135
-- Sangeet Kumar — CS231109
